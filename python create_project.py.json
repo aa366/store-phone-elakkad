@@ -1,0 +1,54 @@
+
+============================================
+  Store Phone El-Akkad Backend — Auto Setup
+============================================
+  الاستخدام:
+    1. احفظ الملف باسم create_project.py
+    2. شغّله:  python create_project.py
+    3. هيتعمل فولدر store-phone-backend بكل الملفات
+    4. ادخل الفولدر وشغّل السيرفر
+============================================
+
+
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path("store-phone-backend")
+
+
+# ============================================================
+# محتوى الملفات
+# ============================================================
+
+FILES = {}
+
+FILES["requirements.txt"] = """fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy==2.0.36
+pydantic==2.10.4
+"""
+
+FILES["run.py"] = '''"""
+تشغيل السيرفر — python run.py
+"""
+import uvicorn
+
+if __name__ == "__main__":
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+'''
+
+FILES["README.md"] = """# Store Phone El-Akkad Backend
+
+## التشغيل السريع
+
+```bash
+python -m venv venv
+
+# Windows
+venv\\Scripts\\activate
+# Mac/Linux
+source venv/bin/activate
+
+pip install -r requirements.txt
+python run.py

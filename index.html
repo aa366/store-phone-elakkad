@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ستور فون العقاد | موبايلات وإكسسوارات وصيانة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--navy:#12263f;--gold:#f2b705;--bg:#eef2f7;--card:#fff;--text:#14202e;--muted:#5b6b7d;--line:#cbd6e2;--ok:#1e8e3e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--text);padding-bottom:80px;line-height:1.6}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+
+/* الهيدر */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;box-shadow:0 2px 10px #0003}
+.top{max-width:1250px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.25rem;white-space:nowrap}
+.logo b{color:var(--gold)}
+.searchbox{flex:1 1 260px;display:flex;gap:4px}
+.searchbox input{flex:1;min-width:0;border:0;border-radius:10px;padding:8px 12px}
+.searchbox button{border:0;border-radius:10px;background:var(--gold);padding:0 12px;font-size:1.1rem}
+#sort{border:0;border-radius:10px;padding:8px;width:auto;flex:0 0 auto}
+.cart-btn,#wish-float{border:2px solid var(--gold);background:none;color:#fff;border-radius:30px;padding:6px 14px;font-weight:800}
+.brands-nav{max-width:1250px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.brands-nav a{color:#fff;text-decoration:none;background:#ffffff1a;border-radius:20px;padding:3px 12px;white-space:nowrap;font-size:.9rem}
+
+main{max-width:1250px;margin:auto;padding:14px}
+section{margin-bottom:26px}
+h2{margin:10px 0;font-size:1.4rem;border-inline-start:6px solid var(--gold);padding-inline-start:10px}
+h3{margin:16px 0 8px;font-size:1.15rem}
+.hero{background:linear-gradient(135deg,var(--navy),#24476f);color:#fff;border-radius:16px;padding:22px;margin-bottom:20px}
+.hero h1{margin:0 0 6px;font-size:1.6rem}
+.hero p{margin:0;opacity:.9}
+
+/* الكروت: 6 في الصف */
+.grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card{position:relative;background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 4px #0001;border-top:4px solid var(--brand,var(--navy))}
+.card[hidden]{display:none}
+.photo{aspect-ratio:1;border-radius:10px;background:#dde5ee;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.card h4{margin:0;font-size:.9rem;cursor:pointer;text-align:start}
+.price{margin:0;font-weight:800;color:var(--navy);font-size:.88rem}
+.btn{border:0;border-radius:10px;padding:7px;background:var(--navy);color:#fff;font-weight:600;text-align:center;text-decoration:none;display:block;font-size:.85rem}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.green{background:#25d366;color:#08311a}
+.btn:disabled{opacity:.5}
+.card .btn{margin-top:auto}
+.card .btn + .btn{margin-top:0}
+.heart{position:absolute;top:14px;inset-inline-start:14px;z-index:2;border:0;background:#fffd;border-radius:50%;width:34px;height:34px;font-size:1.1rem;color:#999}
+.heart.on{color:#e0245e}
+.heart.big{position:static;flex:0 0 auto;border:1px solid var(--line)}
+.small{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font-size:.8rem}
+.empty{color:var(--muted)}
+
+/* الشحن: بار واحد */
+.rcbar{display:flex;flex-wrap:wrap;gap:12px;background:var(--card);border-radius:14px;padding:12px;align-items:stretch}
+.rc{flex:0 0 300px;max-width:100%;display:flex;flex-direction:column;gap:8px}
+.rc-cards{flex:1 1 420px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.rcard{border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.rcard h4{margin:0}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.chip{border:1px solid var(--brand);background:#fff;color:var(--navy);border-radius:8px;padding:6px 0;font-weight:800}
+.chip:hover{background:var(--gold);border-color:var(--gold)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+label{display:block;font-weight:600;font-size:.9rem}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px;display:flex;flex-direction:column;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font-size:.8rem;color:var(--muted);margin:0}
+
+/* النوافذ */
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:#0008}
+.dhead{position:sticky;top:0;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:1}
+.dhead h3{margin:0;flex:1;font-size:1.1rem}
+.dbody{padding:14px;overflow:auto}
+.back,.x{border:1px solid #fff6;background:none;color:#fff;border-radius:10px;min-width:40px;height:36px;font-size:1.2rem;font-weight:800;position:relative}
+.x{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.back:hover::after,.back:focus-visible::after{content:"back";position:absolute;top:100%;inset-inline-start:0;background:#000c;color:#fff;font-size:.75rem;padding:2px 8px;border-radius:6px;white-space:nowrap;direction:ltr;z-index:5}
+#info .photo{max-width:260px;margin:0 auto 10px;cursor:default}
+.specs{width:100%;border-collapse:collapse;font-size:.9rem}
+.specs th,.specs td{border-bottom:1px solid var(--line);padding:6px;text-align:start;vertical-align:top}
+.specs th{width:38%;color:var(--muted)}
+.buyrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.buyrow .btn{flex:1}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row .n{flex:1}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:8px}
+.total{font-weight:800;font-size:1.1rem;margin:10px 0}
+form#checkout{display:flex;flex-direction:column;gap:8px}
+#msg{color:#c62828;font-weight:600}
+
+/* الشريط السفلي */
+.menu{position:fixed;bottom:0;inset-inline:0;z-index:20;background:#fff;display:flex;justify-content:space-around;box-shadow:0 -2px 10px #0002}
+.menu a,.menu button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;padding:6px 2px;font:800 .75rem Cairo,Tahoma,sans-serif;color:var(--navy);text-decoration:none;background:none;border:0}
+.menu span:first-child{font-size:1.2rem}
+@media(max-width:600px){.logo{flex:1}.searchbox{order:5;flex-basis:100%}#sort{order:6;flex:1}.rc{flex-basis:100%}}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:99;background:#12263fb3;backdrop-filter:blur(4px);color:#fff;border-radius:30px;padding:10px 22px;font-weight:800;white-space:nowrap;pointer-events:none}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
+footer a{color:inherit}
+.grid{grid-template-columns:repeat(6,minmax(140px,1fr));overflow-x:auto}
+.rcbar{flex-wrap:nowrap}
+.rc{flex:0 0 46%;max-width:300px;min-width:0}
+.rc-cards{flex:1;min-width:0;display:flex;overflow-x:auto}
+.rcard{flex:1 0 150px}
+.back:active::after{content:"back";position:absolute;top:100%;inset-inline-start:0;background:#000c;color:#fff;font-size:.75rem;padding:2px 8px;border-radius:6px;direction:ltr;z-index:5}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">ستور فون <b>العقاد</b></div>
+    <div class="searchbox">
+      <input id="search" type="search" placeholder="ابحث عن موبايل أو إكسسوار..." aria-label="بحث">
+      <button type="button" id="lens" aria-label="بحث">🔍</button>
+    </div>
+    <select id="sort" aria-label="ترتيب">
+      <option value="0">الترتيب الافتراضي</option>
+      <option value="1">السعر: من الأقل</option>
+      <option value="-1">السعر: من الأعلى</option>
+    </select>
+    <button type="button" id="wish-float" class="wish" aria-label="المفضلة">❤ المفضلة <span class="wish-n">0</span></button>
+    <button type="button" class="cart-btn" id="open-cart">🛒 السلة (<span id="cart-count">0</span>)</button>
+  </div>
+  <nav class="brands-nav" id="brands-nav" aria-label="الماركات"></nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>أحدث الموبايلات بأفضل الأسعار</h1>
+    <p>موبايلات أصلية، إكسسوارات، صيانة، وشحن رصيد. اطلب واستلم أو ادفع أونلاين.</p>
+  </div>
+
+  <section id="mobiles">
+    <h2>الموبايلات</h2>
+    <div id="brands"></div>
+    <p class="empty" id="no-results" hidden>مفيش نتائج للبحث ده.</p>
+  </section>
+
+  <section id="accessories">
+    <h2>الإكسسوارات</h2>
+    <div class="grid"></div>
+  </section>
+
+  <section id="repair">
+    <h2>الصيانة</h2>
+    <div class="grid"></div>
+  </section>
+
+  <section id="cards">
+    <h2>شحن الرصيد والكروت</h2>
+    <div class="rcbar">
+      <form class="rc" id="recharge">
+        <label>الشبكة
+          <select name="net" required>
+            <option>فودافون</option><option>أورنج</option><option>اتصالات e&amp;</option><option>WE</option>
+          </select>
+        </label>
+        <label>الرقم المراد شحنه (أي رقم)
+          <input name="num" id="rc-num" type="tel" inputmode="tel" pattern="\+?[0-9]{8,15}" placeholder="01xxxxxxxxx" required>
+        </label>
+        <label>المبلغ (جنيه)
+          <input name="amount" type="number" min="5" max="5000" step="1" placeholder="مثلاً 50" required>
+        </label>
+        <button class="btn gold">أضف الشحن للسلة</button>
+      </form>
+      <div class="rc-cards" id="cards-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  صور الأجهزة من <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> و<a href="https://www.mobizil.com" target="_blank" rel="noopener">موبيزل</a> — الصور للتوضيح.
+</footer>
+
+<nav class="menu" aria-label="القائمة">
+  <a href="#mobiles"><span>📱</span><span>موبايلات</span></a>
+  <a href="#accessories"><span>🎧</span><span>إكسسوارات</span></a>
+  <a href="#repair"><span>🔧</span><span>صيانة</span></a>
+  <a href="#cards"><span>💳</span><span>شحن</span></a>
+  <button type="button" class="wish"><span>❤</span><span>Wishlist (<b class="wish-n">0</b>)</span></button>
+</nav>
+
+<dialog id="info">
+  <div class="dhead"><button type="button" class="back" data-close aria-label="back">→</button><h3 id="info-title" dir="ltr"></h3></div>
+  <div class="dbody" id="info-body"></div>
+</dialog>
+
+<dialog id="favs">
+  <div class="dhead"><button type="button" class="back" data-close aria-label="back">→</button><h3>المفضلة</h3></div>
+  <div class="dbody" id="fav-list"></div>
+</dialog>
+
+<dialog id="cart">
+  <div class="dhead"><button type="button" class="back" id="close-cart" aria-label="back">→</button><h3 id="cart-title">السلة</h3></div>
+  <div class="dbody">
+    <div id="step-cart">
+      <div id="cart-list"></div>
+      <p class="total">الإجمالي: <span id="total">0</span> ج.م</p>
+      <button type="button" class="btn gold" id="to-pay">إتمام الطلب</button>
+    </div>
+    <form id="checkout" hidden autocomplete="off">
+      <label>الاسم <input name="name" required autocomplete="name"></label>
+      <label>رقم الموبايل <input name="phone" type="tel" pattern="\+?[0-9]{8,15}" placeholder="01xxxxxxxxx" required autocomplete="tel"></label>
+      <label>العنوان <textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+      <label>طريقة الدفع
+        <select name="payment" required>
+          <option value="">اختار طريقة الدفع</option>
+          <option>كاش عند الاستلام</option>
+          <option>InstaPay</option>
+          <option>محفظة إلكترونية</option>
+          <option>فيزا</option>
+        </select>
+      </label>
+      <fieldset id="payinfo" hidden></fieldset>
+      <p class="total">الإجمالي: <span id="total2">0</span> ج.م</p>
+      <p id="msg" role="alert"></p>
+      <button class="btn green">إرسال الطلب على واتساب</button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+(() => {
+// ===================== الإعدادات =====================
+const PHONE = "201120958207";               // رقم واتساب المحل بالصيغة الدولية
+const LOCAL = "0" + PHONE.slice(2);
+const PAY = { instapay: LOCAL, wallet: LOCAL, cardLink: "" }; // cardLink = رابط بوابة دفع فيزا
+
+const px = n => `https://images.pexels.com/photos/${n}/pexels-photo-${n}.jpeg?auto=compress&cs=tinysrgb&w=600`;
+
+// كل موديل: [الاسم, السعر (0 = عند الاستفسار), "البند:القيمة|البند:القيمة", رابط صورة اختياري]
+const COMMON_A = "الشاشة:6.7 بوصة {T}، 1080×2340، 120Hz، HDR10+|حماية الشاشة:Gorilla Glass Victus+|البطارية:5000 mAh|الشحن:45W (الشاحن غير مرفق)|النظام:Android 16 مع One UI 8.5|الكاميرا الأمامية:12 ميجابكسل F/2.2|الصوت:سماعتين Stereo، بدون منفذ 3.5mm|كارت ميموري:لا يدعم|الشبكة:5G وشريحتين|البصمة:في الشاشة";
+const BRANDS = [
+  { id: "samsung", name: "Samsung", color: "#1428a0", img: px(15493878), models: [
+    ["Galaxy S26 Ultra", 76990, "الشاشة:Dynamic AMOLED 2X، 120Hz|المعالج:الجيل الأحدث من سامسونج|الشبكة:5G وشريحتين + eSIM|القلم:S Pen|الاتصالات:Wi-Fi 7، Bluetooth، NFC، USB-C|البصمة:في الشاشة"],
+    ["Galaxy A57 5G", 34440, COMMON_A.replace("{T}", "Super AMOLED Plus") + "|المعالج:Exynos 1680 (4nm)، رسوميات Xclipse 550|الرام / التخزين:8 أو 12GB / 256 أو 512GB|الكاميرا الخلفية:50 (OIS) + 12 واسعة + 5 ماكرو|الفيديو:4K@30|الأبعاد والوزن:161.5×76.8×6.9 مم، 179 جم|الخامة:زجاج وإطار ألومنيوم|الألوان:كحلي، رمادي، سماوي، بنفسجي|المقاومة:ضد الماء|الاتصالات:Wi-Fi 6E، Bluetooth 6.0، NFC، USB-C", "https://img.mobizil.app/2026/07/6a5d2efa8d8f6_1784491770.webp"],
+    ["Galaxy A37 5G", 29990, COMMON_A.replace("{T}", "Super AMOLED") + "|المعالج:Exynos 1480 (4nm)، رسوميات Xclipse 530|الرام / التخزين:8 أو 12GB / 128 أو 256GB|الكاميرا الخلفية:50 (OIS) + 8 واسعة + 5 ماكرو|الفيديو:4K@30|الأبعاد والوزن:162.9×78.2×7.4 مم، 196 جم|الخامة:زجاج وإطار بلاستيك|الألوان:رمادي، أخضر غامق، أبيض، بنفسجي|المقاومة:ضد الماء|الاتصالات:Wi-Fi 6، Bluetooth 5.4، NFC، USB-C", "https://img.mobizil.app/2026/07/6a5d304922785_1784492105.webp"],
+    ["Galaxy A17", 13190, "الشاشة:6.7 بوصة Super AMOLED، 90Hz|المعالج:Exynos 1330|الرام / التخزين:4 أو 6 أو 8GB / 128 أو 256GB|الكاميرا الخلفية:50 + 5 واسعة + 2 ماكرو|الكاميرا الأمامية:13 ميجابكسل|البطارية:5000 mAh|الشحن:25W|الشبكة:وشريحتين|الاتصالات:Wi-Fi، Bluetooth، NFC، USB-C|كارت ميموري:microSD"],
+    ["Galaxy A07", 9990, "الشاشة:6.7 بوصة PLS LCD، 90Hz|المعالج:Helio G99|الرام / التخزين:4 أو 6GB / 64 أو 128GB|الكاميرا الخلفية:50 + 2 ماكرو|الكاميرا الأمامية:8 ميجابكسل|البطارية:5000 mAh|الشحن:25W|الشبكة:4G وشريحتين|كارت ميموري:microSD|المنافذ:USB-C وفتحة 3.5mm"],
+    ["Galaxy S25 Ultra", 66990, "الشاشة:6.9 بوصة Dynamic AMOLED 2X، 1440×3120، 120Hz|المعالج:Snapdragon 8 Elite for Galaxy (3nm)|الرام / التخزين:12GB / 256 أو 512GB أو 1TB|الكاميرا الخلفية:200 (OIS) + 50 بيريسكوب 5x + 10 تيليفوتو 3x + 50 واسعة|الكاميرا الأمامية:12 ميجابكسل|الفيديو:8K@30 و4K@120|البطارية:5000 mAh|الشحن:45W سلكي، 15W لاسلكي|النظام:Android 15 مع One UI 7|الهيكل:إطار تيتانيوم، Gorilla Armor 2|الأبعاد والوزن:162.8×77.6×8.2 مم، 218 جم|المقاومة:IP68، قلم S Pen|الاتصالات:Wi-Fi 7، Bluetooth 5.4، NFC، UWB، USB-C 3.2", px(30466731)],
+    ["Galaxy S25", 0, "الشاشة:6.2 بوصة Dynamic AMOLED 2X، 120Hz|المعالج:Snapdragon 8 Elite (3nm)|الرام / التخزين:12GB / 128 أو 256 أو 512GB|الكاميرا الخلفية:50 (OIS) + 12 واسعة + 10 تيليفوتو 3x|الكاميرا الأمامية:12 ميجابكسل|البطارية:4000 mAh|الشحن:25W سلكي، 15W لاسلكي|الأبعاد والوزن:146.9×70.5×7.2 مم، 162 جم|المقاومة:IP68|الاتصالات:Wi-Fi 7، NFC، USB-C"],
+    ["Galaxy S25 FE", 39990, "الشاشة:6.7 بوصة Dynamic AMOLED 2X، 120Hz|المعالج:Exynos 2400|الرام / التخزين:8GB / 128 أو 256 أو 512GB|الكاميرا الخلفية:50 + 12 واسعة + 8 تيليفوتو 3x|الكاميرا الأمامية:12 ميجابكسل|البطارية:4900 mAh|الشحن:45W سلكي، 15W لاسلكي|المقاومة:IP68|الاتصالات:Wi-Fi 6E، NFC، USB-C"],
+    ["Galaxy A56", 24490, "الشاشة:6.7 بوصة Super AMOLED، 120Hz|المعالج:Exynos 1580 (4nm)|الرام / التخزين:8 أو 12GB / 128 أو 256GB|الكاميرا الخلفية:50 (OIS) + 12 واسعة + 5 ماكرو|الكاميرا الأمامية:12 ميجابكسل|البطارية:5000 mAh|الشحن:45W|المقاومة:IP67|الاتصالات:Wi-Fi 6، NFC، USB-C"],
+    ["Galaxy A36", 20490, "الشاشة:6.7 بوصة Super AMOLED، 120Hz|المعالج:Snapdragon 6 Gen 3|الرام / التخزين:6 أو 8 أو 12GB / 128 أو 256GB|الكاميرا الخلفية:50 (OIS) + 8 واسعة + 5 ماكرو|الكاميرا الأمامية:12 ميجابكسل|البطارية:5000 mAh|الشحن:45W|المقاومة:IP67|الاتصالات:Wi-Fi 6، NFC، USB-C"],
+    ["Galaxy A26", 15990, "الشاشة:6.7 بوصة Super AMOLED، 120Hz|المعالج:Exynos 1380|الرام / التخزين:6 أو 8GB / 128 أو 256GB|الكاميرا الخلفية:50 (OIS) + 8 واسعة + 2 ماكرو|الكاميرا الأمامية:13 ميجابكسل|البطارية:5000 mAh|الشحن:25W|المقاومة:IP67|كارت ميموري:microSD|الاتصالات:Wi-Fi 5، NFC، USB-C"],
+    ["Galaxy Z Fold7", 0, "الشاشة الداخلية:8 بوصة Dynamic AMOLED 2X، 120Hz|الشاشة الخارجية:6.5 بوصة، 120Hz|المعالج:Snapdragon 8 Elite for Galaxy|الكاميرا الرئيسية:200 ميجابكسل|النظام:Android 16 مع One UI 8|المقاومة:IP48|الشبكة:5G وشريحة + eSIM"],
+    ["Galaxy Z Flip7", 0, "الشاشة الداخلية:6.9 بوصة Dynamic AMOLED 2X، 120Hz|الشاشة الخارجية:4.1 بوصة Super AMOLED|المعالج:Exynos 2500|الكاميرا الخلفية:50 + 12 واسعة|النظام:Android 16 مع One UI 8|المقاومة:IP48"],
+    ["Galaxy S25 Edge", 0, "الشاشة:6.7 بوصة Dynamic AMOLED 2X، 120Hz|المعالج:Snapdragon 8 Elite for Galaxy|الكاميرا الخلفية:200 + 12 واسعة|السُمك:5.8 مم تقريباً|الهيكل:تيتانيوم|الشبكة:5G + eSIM"],
+    ["Galaxy S26", 0, "الشاشة:6.3 بوصة AMOLED، 120Hz|الشبكة:5G"],
+    ["Galaxy S26 Plus", 0, "الشاشة:6.7 بوصة AMOLED، 120Hz|الشبكة:5G"],
+    ["Galaxy M36 5G", 0, "الشاشة:6.7 بوصة Super AMOLED، 120Hz|المعالج:Exynos 1380|البطارية:5000 mAh"],
+    ["Galaxy M56 5G", 0, "الشاشة:6.7 بوصة Super AMOLED+، 120Hz|المعالج:Exynos 1480|البطارية:5000 mAh|الشحن:45W"]
+  ]},
+  { id: "apple", name: "Apple", color: "#333333", img: px(29020349), models: [
+    ["iPhone 17 Pro Max", 0, "الشاشة:6.9 بوصة Super Retina XDR OLED، 120Hz ProMotion|المعالج:Apple A19 Pro|التخزين:256GB / 512GB / 1TB / 2TB|الكاميرا الخلفية:ثلاثية 48 ميجابكسل (رئيسية + واسعة + تيليفوتو)|الكاميرا الأمامية:18 ميجابكسل|النظام:iOS 26|الهيكل:ألومنيوم Unibody، Ceramic Shield|المقاومة:IP68|الاتصالات:5G، Wi-Fi 7، NFC، USB-C|الشريحة:eSIM", px(34624327)],
+    ["iPhone 16", 0, "الشاشة:6.1 بوصة Super Retina XDR OLED، 60Hz|المعالج:Apple A18|التخزين:128 / 256 / 512GB|الكاميرا الخلفية:48 ميجابكسل Fusion + 12 واسعة|الكاميرا الأمامية:12 ميجابكسل TrueDepth|الشحن:USB-C، MagSafe لاسلكي|المقاومة:IP68|الشريحة:eSIM"],
+    ["iPhone 17 Pro", 0, "الشاشة:6.3 بوصة Super Retina XDR OLED، 120Hz ProMotion|المعالج:Apple A19 Pro|الكاميرا الخلفية:ثلاثية 48 ميجابكسل|الكاميرا الأمامية:18 ميجابكسل|النظام:iOS 26|الاتصالات:5G، Wi-Fi 7، USB-C|المقاومة:IP68"],
+    ["iPhone 17", 0, "الشاشة:6.3 بوصة Super Retina XDR OLED، 120Hz|المعالج:Apple A19|الكاميرا الخلفية:48 + 48 واسعة|الكاميرا الأمامية:18 ميجابكسل|النظام:iOS 26|الاتصالات:5G، Wi-Fi 7، USB-C|المقاومة:IP68"],
+    ["iPhone Air", 0, "الشاشة:6.5 بوصة Super Retina XDR OLED، 120Hz|المعالج:Apple A19 Pro|الكاميرا الخلفية:48 ميجابكسل واحدة|السُمك:5.6 مم تقريباً|الهيكل:تيتانيوم|الشريحة:eSIM فقط|النظام:iOS 26"],
+    ["iPhone 16e", 0, "الشاشة:6.1 بوصة OLED|المعالج:Apple A18|الكاميرا الخلفية:48 ميجابكسل Fusion|المودم:Apple C1|الشحن:USB-C|النظام:iOS 18"]
+  ]},
+  { id: "xiaomi", name: "Xiaomi", color: "#ff6900", img: px(10902946), models: [
+    ["Redmi Note 14", 0, "الشاشة:6.67 بوصة AMOLED، 120Hz|المعالج:Helio G99 Ultra|الرام / التخزين:6 أو 8GB / 128 أو 256GB|الكاميرا الخلفية:108 ميجابكسل + 2 ماكرو|الكاميرا الأمامية:20 ميجابكسل|البطارية:5500 mAh|الشحن:33W|المقاومة:IP54|النظام:HyperOS"],
+    ["Redmi 15", 0, "الشاشة:6.9 بوصة LCD، 144Hz|البطارية:7000 mAh|الشحن:33W|الكاميرا الخلفية:50 ميجابكسل|النظام:HyperOS|الشبكة:وشريحتين"],
+    ["Redmi 14C", 0, "الشاشة:6.88 بوصة LCD، 120Hz|المعالج:Helio G81 Ultra|الرام / التخزين:4 أو 6 أو 8GB / 128 أو 256GB|الكاميرا الخلفية:50 ميجابكسل|الكاميرا الأمامية:13 ميجابكسل|البطارية:5160 mAh|الشحن:18W|النظام:HyperOS"],
+    ["Xiaomi 15T Pro", 0, "الشاشة:6.83 بوصة AMOLED، 144Hz|المعالج:Dimensity 9400+|الكاميرا:Leica، 50 + 50 تيليفوتو + 12 واسعة|الشحن:90W سلكي|النظام:HyperOS 2"],
+    ["Xiaomi 15T", 0, "الشاشة:6.83 بوصة AMOLED، 144Hz|المعالج:Dimensity 8400 Ultra|الكاميرا:Leica، 50 + 50 تيليفوتو + 12 واسعة|الشحن:67W|النظام:HyperOS 2"],
+    ["Redmi Note 15 Pro", 0, "الشاشة:AMOLED، 120Hz|الكاميرا الرئيسية:200 ميجابكسل|الشحن:سريع|النظام:HyperOS|المقاومة:IP68/IP69 حسب الإصدار"]
+  ]},
+  { id: "oppo", name: "Oppo", color: "#1a7f5a", img: px(20360368), models: [
+    ["Oppo Reno14 F", 0, "الشاشة:6.57 بوصة AMOLED، 120Hz|البطارية:6000 mAh|الشحن:45W|الكاميرا الخلفية:50 ميجابكسل|النظام:ColorOS|الشبكة:5G وشريحتين"],
+    ["Oppo Reno13 F", 0, "الشاشة:6.67 بوصة AMOLED، 120Hz|البطارية:5800 mAh|الشحن:45W|الكاميرا الخلفية:50 ميجابكسل|النظام:ColorOS|المقاومة:IP64"],
+    ["Oppo A60", 0, "الشاشة:6.67 بوصة LCD، 90Hz|المعالج:Snapdragon 680|الكاميرا الخلفية:50 ميجابكسل|البطارية:5000 mAh|الشحن:45W|المقاومة:IP54"],
+    ["Oppo A5", 0, "الشاشة:6.67 بوصة LCD، 120Hz|الكاميرا الخلفية:50 ميجابكسل|البطارية:5800 mAh|الشحن:45W|المقاومة:IP65"],
+    ["Oppo Find X9 Pro", 0, "الشاشة:AMOLED، 120Hz|المعالج:Dimensity 9500|الكاميرا:Hasselblad، تيليفوتو 200 ميجابكسل|النظام:ColorOS 16|المقاومة:IP68/IP69"],
+    ["Oppo Reno14 5G", 0, "الشاشة:6.59 بوصة AMOLED، 120Hz|الكاميرا:50 + 50 تيليفوتو + 8 واسعة|البطارية:6000 mAh|الشحن:80W|المقاومة:IP68/IP69"]
+  ]},
+  { id: "realme", name: "Realme", color: "#d4a000", img: px(24181865), models: [
+    ["Realme C75", 0, "الشاشة:6.72 بوصة LCD، 120Hz|المعالج:Helio G92 Max|الكاميرا الخلفية:50 ميجابكسل|البطارية:6000 mAh|الشحن:45W|المقاومة:IP69"],
+    ["Realme C71", 0, "الشاشة:6.75 بوصة LCD، 120Hz|الكاميرا الخلفية:32 ميجابكسل|البطارية:6300 mAh|الشحن:15W|الشبكة:4G"],
+    ["Realme 14T", 0, "الشاشة:6.67 بوصة AMOLED، 120Hz|المعالج:Dimensity 6300|الكاميرا الخلفية:50 ميجابكسل|البطارية:6000 mAh|الشحن:45W|المقاومة:IP69"],
+    ["Realme GT 7", 0, "الشاشة:AMOLED، 120Hz|المعالج:Dimensity 9400e|البطارية:7000 mAh|الشحن:100W|المقاومة:IP69"],
+    ["Realme 15 Pro", 0, "الشاشة:AMOLED، 120Hz|المعالج:Snapdragon 7 Gen 4|البطارية:7000 mAh|الشحن:80W|المقاومة:IP66/IP68/IP69"],
+    ["Realme 16 Pro", 0, "الشاشة:6.78 بوصة AMOLED، 144Hz|المعالج:Dimensity 7300 Max|الكاميرا الرئيسية:200 ميجابكسل|الشحن:80W"]
+  ]},
+  { id: "honor", name: "Honor", color: "#0b6cd6", img: px(29457222), models: [
+    ["Honor X9c", 0, "الشاشة:6.78 بوصة AMOLED منحنية، 120Hz|المعالج:Snapdragon 6 Gen 1|الكاميرا الخلفية:108 ميجابكسل (OIS)|البطارية:6600 mAh|الشحن:66W|المقاومة:IP65M ومقاومة سقوط"],
+    ["Honor X8c", 0, "الشاشة:6.7 بوصة AMOLED، 120Hz|المعالج:Snapdragon 685|الكاميرا الخلفية:108 ميجابكسل|البطارية:5330 mAh|الشحن:35W"],
+    ["Honor X7c", 0, "الشاشة:6.77 بوصة LCD، 120Hz|المعالج:Snapdragon 685|الكاميرا الخلفية:50 ميجابكسل|البطارية:6000 mAh|الشحن:35W"],
+    ["Honor 400 Lite", 0, "الشاشة:6.7 بوصة AMOLED، 120Hz|المعالج:Dimensity 7025 Ultra|الكاميرا الخلفية:108 ميجابكسل|البطارية:5230 mAh|الشحن:35W"],
+    ["Honor 400", 0, "الشاشة:6.55 بوصة AMOLED، 120Hz|الكاميرا الرئيسية:200 ميجابكسل|البطارية:5300 mAh|الشحن:66W|المقاومة:IP65"],
+    ["Honor Magic V5", 0, "نوع الجهاز:قابل للطي|الشاشة الداخلية:AMOLED 120Hz|المعالج:Snapdragon 8 Elite|الكاميرا:50 + 64 تيليفوتو + 50 واسعة|النظام:MagicOS"]
+  ]},
+  { id: "vivo", name: "Vivo", color: "#415fff", img: px(35621364), models: [
+    ["Vivo V60", 0, "الشاشة:AMOLED منحنية، 120Hz|الكاميرا:ZEISS|البطارية:6500 mAh|الشحن:90W|المقاومة:IP68/IP69"],
+    ["Vivo V50", 0, "الشاشة:6.77 بوصة AMOLED منحنية، 120Hz|المعالج:Snapdragon 7 Gen 3|الكاميرا الخلفية:50 (OIS) + 50 واسعة ZEISS|البطارية:6000 mAh|الشحن:90W|المقاومة:IP68/IP69"],
+    ["Vivo V50 Lite", 0, "الشاشة:6.77 بوصة AMOLED منحنية|البطارية:6500 mAh|الشحن:90W|الكاميرا الخلفية:50 ميجابكسل"],
+    ["Vivo Y29", 0, "الشاشة:6.68 بوصة LCD، 120Hz|المعالج:Helio G99|الكاميرا الخلفية:50 ميجابكسل|البطارية:5500 mAh|الشحن:44W"],
+    ["Vivo Y19s", 0, "الشاشة:6.68 بوصة LCD، 90Hz|المعالج:Helio G85|الكاميرا الخلفية:50 ميجابكسل|البطارية:5500 mAh|الشحن:15W"],
+    ["Vivo X200 FE", 0, "الشاشة:6.31 بوصة AMOLED، 120Hz|المعالج:Dimensity 9300+|الكاميرا:ZEISS، 50 + 50 تيليفوتو + 8 واسعة|البطارية:6500 mAh|الشحن:90W|المقاومة:IP68/IP69"]
+  ]},
+  { id: "infinix", name: "Infinix", color: "#5c2d91", img: px(33797586), models: [
+    ["Infinix Note 50", 0, "الشاشة:6.78 بوصة AMOLED، 120Hz|المعالج:Dimensity 7300 Ultimate|الكاميرا الخلفية:50 ميجابكسل|البطارية:5200 mAh|الشحن:45W|المقاومة:IP64"],
+    ["Infinix Hot 60 Pro", 0, "الشاشة:6.78 بوصة AMOLED، 120Hz|الكاميرا الخلفية:50 ميجابكسل|البطارية:5160 mAh|الشحن:45W|التصميم:نحيف جداً"],
+    ["Infinix Smart 10", 0, "الشاشة:6.67 بوصة LCD، 90Hz|الكاميرا الخلفية:13 ميجابكسل|البطارية:5000 mAh|الشحن:15W|الشبكة:4G"],
+    ["Infinix GT 30 Pro", 0, "الشاشة:6.78 بوصة AMOLED، 144Hz|المعالج:Dimensity 8350 Ultimate|البطارية:5500 mAh|الشحن:45W|ميزة:أزرار ألعاب وإضاءة خلفية"],
+    ["Infinix Hot 60i", 0, "الشاشة:6.75 بوصة LCD، 120Hz|المعالج:Helio G81 Ultimate|الكاميرا الخلفية:50 ميجابكسل|البطارية:5160 mAh|الشحن:18W"],
+    ["Infinix Note 60", 0, "المعالج:Dimensity 7400|البطارية:أكثر من 6000 mAh"]
+  ]}
+];
+// الإكسسوارات: [الاسم, السعر بالجنيه (0 = عند الاستفسار), "البند:القيمة|البند:القيمة", إيموجي, رابط صورة اختياري]
+// تنبيه: الأسعار هنا أمثلة مؤقتة، عدّلها لأسعارك الفعلية
+const ACCESSORIES = [
+  ["شاحن سريع", 350, "النوع:شاحن جداري USB-C|القدرة:25W إلى 45W|التقنية:PD / PPS شحن سريع|التوافق:سامسونج وشاومي وأوبو وآيفون (USB-C)|الحماية:ضد الحرارة والجهد الزائد|الضمان:ضمان المحل", "🔌"],
+  ["كابل USB-C", 120, "النوع:USB-C إلى USB-C|الطول:1 متر|القدرة:حتى 60W|نقل البيانات:حتى 480Mbps|الخامة:نايلون مجدول|الضمان:ضمان المحل", "🔗"],
+  ["سماعة بلوتوث", 650, "النوع:سماعة لاسلكية داخل الأذن|البلوتوث:5.3|زمن التشغيل:حتى 24 ساعة مع علبة الشحن|الميكروفون:مدمج مع عزل ضوضاء للمكالمات|الشحن:USB-C|الضمان:ضمان المحل", "🎧"],
+  ["جراب", 150, "النوع:جراب حماية خلفي|الخامة:سيليكون / TPU|الحماية:ضد السقوط والخدوش|التوافق:حسب موديل الجهاز (اسأل عن موديلك)|الألوان:متعددة", "📱"],
+  ["اسكرينة حماية", 100, "النوع:زجاج مقوى|الصلابة:9H|الحماية:ضد الخدوش والكسر|التركيب:سهل بدون فقاعات|التوافق:حسب موديل الجهاز (اسأل عن موديلك)", "🛡️"],
+  ["باور بانك", 800, "السعة:10000 mAh|المخارج:USB-C + USB-A|الشحن السريع:حتى 22.5W|الشحن عند الكهرباء:USB-C|المؤشر:شاشة نسبة البطارية|الضمان:ضمان المحل", "🔋"],
+  ["شاحن لاسلكي", 450, "النوع:قاعدة شحن لاسلكي Qi|القدرة:حتى 15W|التوافق:أجهزة تدعم الشحن اللاسلكي|الحماية:كشف الأجسام الغريبة|الضمان:ضمان المحل", "⚡"],
+  ["شاحن سيارة", 250, "النوع:شاحن سيارة بمخرجين|القدرة:حتى 36W|المخارج:USB-C + USB-A|الحماية:ضد الحرارة والجهد الزائد", "🚗"],
+  ["حامل موبايل", 200, "النوع:حامل سيارة / مكتب|التثبيت:قاعدة قابلة للتعديل|التوافق:شاشات من 4.7 إلى 7 بوصة|الدوران:360 درجة", "📍"],
+  ["كارت ميموري", 300, "النوع:microSD|السعة:128GB|السرعة:Class 10 / U3|الاستخدام:كاميرا وتخزين وملفات", "💾"],
+  ["سماعة سلكية", 150, "النوع:سماعة سلكية داخل الأذن|الوصلة:USB-C أو 3.5mm حسب الإصدار|الميكروفون:مدمج مع زر رد|الكابل:1.2 متر", "🎵"],
+  ["سمارت ووتش", 1500, "الشاشة:AMOLED / LCD حسب الموديل|الصحة:نبض وخطوات ونوم|المقاومة:ضد رذاذ الماء|الاتصال:بلوتوث مع الموبايل|البطارية:عدة أيام حسب الاستخدام", "⌚"]
+];
+const REPAIR = ["تغيير شاشة", "تغيير بطارية", "تغيير سوكت شحن", "سوفت وير وفرمتة", "إصلاح ميكروفون وسماعة", "فحص شامل"];
+const CARDS = [["فودافون", "#e60000"], ["أورنج", "#ff7900"], ["اتصالات e&", "#6aa84f"], ["WE", "#5b2a86"]];
+const CARD_VALUES = [10, 15, 25, 50, 100];
+
+// ===================== أدوات مساعدة =====================
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => Number(n).toLocaleString("en-US");
+const slug = s => s.toLowerCase().trim().replace(/\+/g, "-plus").replace(/[^a-z0-9\u0600-\u06ff]+/g, "-").replace(/^-|-$/g, "");
+const load = k => { try { return JSON.parse(localStorage.getItem("akkad-" + k)); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem("akkad-" + k, JSON.stringify(v)); } catch {} };
+const wa = (name, label = "اسأل على واتساب") =>
+  `<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent("عايز أستفسر عن: " + name)}">${label}</a>`;
+
+const products = {};
+let cart = {};
+let favs = [];
+
+const heart = (id, cls = "") => `<button type="button" class="heart ${cls}" data-fav="${id}" aria-label="أضف للمفضلة">❤</button>`;
+const addBtn = id => `<button type="button" class="btn gold" data-add="${id}">أضف للسلة</button>`;
+const priceText = p => p ? money(p) + " ج.م" : "السعر عند الاستفسار";
+const imgTag = p => !p.image ? `<span style="font-size:3rem" role="img" aria-label="${esc(p.name)}">${p.emoji || "📦"}</span>` : `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(p.fallback || p.image)}'">`;
+
+function cardHTML(id) {
+  const p = products[id];
+  return `<article class="card" style="--brand:${p.color}" data-name="${esc((p.name + " " + p.brand).toLowerCase())}">
+    ${heart(id)}
+    <div class="photo" data-view="${id}">${imgTag(p)}</div>
+    <h4 ${p.kind === "mobile" ? 'dir="ltr"' : ""} data-view="${id}">${esc(p.name)}</h4>
+    <p class="price">${priceText(p.price)}</p>
+    ${p.price ? addBtn(id) : ""}
+    <button type="button" class="btn" data-view="${id}">عرض التفاصيل</button>
+    ${p.kind === "mobile" ? `<a class="btn" target="_blank" rel="noopener" href="https://www.gsmarena.com/results.php3?sQuickSearch=yes&sName=${encodeURIComponent(p.name)}">GSMArena ↗</a>` : ""}
+    ${p.kind === "mobile" ? `<a class="btn" style="margin-top:0" target="_blank" rel="noopener" href="https://www.gsmarena.com/results.php3?sQuickSearch=yes&sName=${encodeURIComponent(p.name)}">GSMArena ↗</a>` : ""}
+  </article>`;
+}
+
+const brandsBox = $("#brands"), nav = $("#brands-nav");
+BRANDS.forEach(b => {
+  b.models.forEach(([name, price, specs, img]) => {
+    products[slug(name)] = { name, price, specs, image: `images/${slug(name)}.jpg`, fallback: img || b.img, color: b.color, brand: b.name, kind: "mobile" };
+  });
+  nav.insertAdjacentHTML("beforeend", `<a href="#${b.id}">${b.name}</a>`);
+  brandsBox.insertAdjacentHTML("beforeend",
+    `<div class="brand-block"><h3 id="${b.id}">${b.name}</h3><div class="grid">${b.models.map(m => cardHTML(slug(m[0]))).join("")}</div></div>`);
+});
+
+const simpleCard = (id, extra = "", withHeart = false) => {
+  const p = products[id];
+  return `<article class="card" style="--brand:${p.color}" data-name="${esc(p.name.toLowerCase())}">
+    ${withHeart ? heart(id) : ""}
+    <h4 style="${withHeart ? "padding-top:34px" : ""}">${esc(p.name)}</h4><p class="price">${priceText(p.price)}</p>${extra}</article>`;
+};
+ACCESSORIES.forEach(([n, price, specs, emoji, img]) => { products["acc-" + slug(n)] = { name: n, price, specs, emoji, image: img || "", color: "#12263f", brand: "إكسسوارات", kind: "acc" }; });
+REPAIR.forEach(n => { products["fix-" + slug(n)] = { name: n, price: 0, color: "#f2b705", kind: "fix" }; });
+$("#accessories .grid").innerHTML = ACCESSORIES.map(a => cardHTML("acc-" + slug(a[0]))).join("");
+$("#repair .grid").innerHTML = REPAIR.map(n => simpleCard("fix-" + slug(n), wa("صيانة: " + n, "احجز على واتساب"))).join("");
+
+CARDS.forEach(([net, color]) => CARD_VALUES.forEach(v => {
+  products[`card-${slug(net)}-${v}`] = { name: `كارت ${net} ${v} جنيه`, price: v, color, kind: "card" };
+}));
+$("#cards-grid").innerHTML = CARDS.map(([net, color]) => `<article class="rcard" style="--brand:${color}">
+  <h4>كروت ${esc(net)}</h4>
+  <p class="note">اكتب الرقم المراد شحنه ثم اختر الفئة</p>
+  <div class="chips">${CARD_VALUES.map(v => `<button type="button" class="chip" data-chip="${esc(net)}" data-v="${v}">${v}</button>`).join("")}</div></article>`).join("");
+
+// ===================== التفاصيل =====================
+function showInfo(id) {
+  const p = products[id];
+  if (!p) return;
+  $("#info-title").textContent = p.name; $("#info-title").dir = p.kind === "mobile" ? "ltr" : "rtl";
+  const rows = (p.specs || "").split("|").filter(Boolean).map(r => {
+    const i = r.indexOf(":");
+    return `<tr><th>${esc(r.slice(0, i))}</th><td>${esc(r.slice(i + 1))}</td></tr>`;
+  }).join("");
+  $("#info-body").innerHTML = `<div class="photo">${imgTag(p)}</div>
+    <p class="price">${priceText(p.price)}</p>
+    ${rows ? `<table class="specs">${rows}</table>` : `<p class="empty">المواصفات الكاملة عند الاستفسار.</p>`}
+    <div class="buyrow">${heart(id, "big")}${p.price ? addBtn(id) : ""}</div>
+    <p style="display:flex;flex-direction:column;gap:8px">${wa(p.name)}${p.kind === "mobile" ? `<a class="btn" target="_blank" rel="noopener" href="https://www.gsmarena.com/results.php3?sQuickSearch=yes&sName=${encodeURIComponent(p.name)}">المواصفات الكاملة على GSMArena ↗</a>` : ""}</p>`;
+  renderFavs();
+  $("#info").showModal();
+}
+
+// ===================== المفضلة =====================
+function renderFavs() {
+  favs = favs.filter(id => products[id]);
+  document.querySelectorAll(".wish-n").forEach(x => x.textContent = favs.length);
+  document.querySelectorAll(".heart").forEach(h => h.classList.toggle("on", favs.includes(h.dataset.fav)));
+  $("#fav-list").innerHTML = favs.map(id => {
+    const p = products[id];
+    return `<div class="row"><span class="n"><b dir="ltr">${esc(p.name)}</b><br><small>${priceText(p.price)}</small></span>
+      ${p.price ? addBtn(id) : wa(p.name, "اسأل عن السعر")}
+      <button type="button" class="small" data-fav="${id}">إزالة</button></div>`;
+  }).join("") || "<p class='empty'>قائمة المفضلة فاضية.</p>";
+  save("favs", favs);
+}
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  renderFavs();
+}
+
+// ===================== السلة =====================
+const total = () => Object.entries(cart).reduce((s, [id, q]) => s + (products[id] ? products[id].price * q : 0), 0);
+function render() {
+  Object.keys(cart).forEach(id => { if (!products[id] || cart[id] < 1) delete cart[id]; });
+  const items = Object.entries(cart);
+  $("#cart-count").textContent = items.reduce((s, [, q]) => s + q, 0);
+  $("#cart-list").innerHTML = items.map(([id, q]) => {
+    const p = products[id];
+    return `<div class="row"><span class="n"><b>${esc(p.name)}</b><br><small>${money(p.price)} ج.م</small></span>
+      <span class="qty"><button type="button" data-inc="${id}" aria-label="زيادة">+</button><b>${q}</b><button type="button" data-dec="${id}" aria-label="نقص">−</button></span>
+      <button type="button" class="small" data-del="${id}">حذف</button></div>`;
+  }).join("") || "<p class='empty'>السلة فاضية.</p>";
+  $("#total").textContent = $("#total2").textContent = money(total());
+  $("#to-pay").disabled = !items.length;
+  save("cart", cart);
+}
+function add(id, q = 1) {
+  if (!products[id] || !products[id].price) return;
+  cart[id] = (cart[id] || 0) + q;
+  render();
+  toast.textContent = `تمت الإضافة للسلة — ${money(products[id].price)} ج.م`;
+  notify();
+}
+
+// خطوة السلة: سهم back | خطوة الدفع: X أصفر
+function step(pay) {
+  $("#step-cart").hidden = pay;
+  $("#checkout").hidden = !pay;
+  $("#cart-title").textContent = pay ? "بيانات الطلب والدفع" : "السلة";
+  const c = $("#close-cart");
+  if (pay) { c.className = "x"; c.textContent = "✕"; c.setAttribute("aria-label", "إغلاق"); }
+  else { c.className = "back"; c.textContent = "→"; c.setAttribute("aria-label", "back"); }
+  $("#msg").textContent = "";
+}
+
+// ===================== رسالة الإضافة =====================
+const toast = document.createElement("div");
+toast.className = "toast"; toast.setAttribute("role", "status"); toast.textContent = "تمت الإضافة للسلة";
+let timer;
+function notify() {
+  (document.querySelector("dialog[open]") || document.body).append(toast);
+  clearTimeout(timer); timer = setTimeout(() => toast.remove(), 1800);
+}
+
+// ===================== الأحداث =====================
+function addRecharge(net, num, amount) {
+  const id = `rc-${slug(net)}-${num}-${amount}`;
+  products[id] = { name: `شحن ${net} ${amount} جنيه للرقم ${num}`, price: amount, color: "#12263f", kind: "rc" };
+  save("rc", Object.fromEntries(Object.entries(products).filter(([k]) => k.startsWith("rc-"))));
+  add(id);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, [data-view]");
+  if (!t) return;
+  if (t.dataset.fav) return toggleFav(t.dataset.fav);
+  if (t.dataset.add) return add(t.dataset.add);
+  if (t.dataset.chip) {
+    const inp = $("#rc-num"), num = inp.value.replace(/\s+/g, "");
+    if (!/^\+?[0-9]{8,15}$/.test(num)) { inp.reportValidity(); inp.focus(); return; }
+    return addRecharge(t.dataset.chip, num, +t.dataset.v);
+  }
+  if (t.dataset.inc) { cart[t.dataset.inc]++; return render(); }
+  if (t.dataset.dec) { cart[t.dataset.dec]--; return render(); }
+  if (t.dataset.del) { delete cart[t.dataset.del]; return render(); }
+  if (t.dataset.view) return showInfo(t.dataset.view);
+  if (t.hasAttribute("data-close")) return t.closest("dialog").close();
+  if (t.classList.contains("wish")) { renderFavs(); return $("#favs").showModal(); }
+});
+$("#open-cart").onclick = () => { step(false); render(); $("#cart").showModal(); };
+$("#to-pay").onclick = () => { if (Object.keys(cart).length) step(true); };
+$("#close-cart").onclick = () => { $("#cart").close(); step(false); };
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+// البحث
+function doSearch() {
+  const q = $("#search").value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll("#brands .brand-block").forEach(block => {
+    let n = 0;
+    block.querySelectorAll(".card").forEach(c => { const ok = !q || c.dataset.name.includes(q); c.hidden = !ok; if (ok) n++; });
+    block.hidden = !n; shown += n;
+  });
+  document.querySelectorAll("#accessories .card, #repair .card").forEach(c => { c.hidden = !!q && !c.dataset.name.includes(q); });
+  $("#no-results").hidden = shown > 0;
+}
+$("#search").addEventListener("input", doSearch);
+$("#search").addEventListener("keydown", e => { if (e.key === "Enter") { doSearch(); $("#mobiles").scrollIntoView(); } });
+$("#lens").onclick = () => { doSearch(); $("#mobiles").scrollIntoView(); };
+
+// الترتيب
+const original = [...document.querySelectorAll("#brands .grid")].map(g => [g, [...g.children]]);
+const priceOf = c => products[c.querySelector("[data-view]").dataset.view].price;
+$("#sort").onchange = e => {
+  const s = +e.target.value;
+  original.forEach(([g, list]) => (s ? [...list].sort((a, b) => (!priceOf(a) - !priceOf(b)) || s * (priceOf(a) - priceOf(b))) : list).forEach(c => g.append(c)));
+};
+
+// شحن الرصيد لأي رقم
+$("#recharge").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target), amount = Math.round(+f.get("amount"));
+  const num = String(f.get("num")).replace(/\s+/g, "");
+  if (!amount || !/^\+?[0-9]{8,15}$/.test(num)) return;
+  addRecharge(f.get("net"), num, amount);
+  e.target.reset();
+});
+
+// ===================== الدفع =====================
+const form = $("#checkout"), sel = form.elements.payment;
+const ref = `<input name="ref" placeholder="رقم العملية بعد التحويل" required>`;
+const boxes = {
+  "InstaPay": () => `<p>حوّل على InstaPay إلى: <b dir="ltr">${PAY.instapay}</b></p>
+    <input name="sender" placeholder="عنوان InstaPay أو رقم المحوِّل" required>
+    <input name="sendername" placeholder="اسم صاحب الحساب المحوِّل" required>
+    <input value="${money(total())} ج.م" readonly aria-label="المبلغ">${ref}`,
+  "محفظة إلكترونية": () => `<p>حوّل على المحفظة: <b dir="ltr">${PAY.wallet}</b></p>
+    <select name="wallet" required><option>فودافون كاش</option><option>أورنج كاش</option><option>e& cash</option><option>WE Pay</option></select>
+    <input name="sender" type="tel" pattern="\\+?[0-9]{8,15}" placeholder="رقم المحفظة المحوِّلة" required>
+    <input value="${money(total())} ج.م" readonly aria-label="المبلغ">${ref}`,
+  "فيزا": () => `<input name="cardname" placeholder="الاسم على الكارت" autocomplete="cc-name" required>
+    <input name="cardnum" inputmode="numeric" maxlength="19" placeholder="رقم الكارت 0000 0000 0000 0000" autocomplete="cc-number" required>
+    <div class="row2"><input name="exp" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp" pattern="(0[1-9]|1[0-2])/[0-9]{2}" required>
+    <input name="cvv" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{3,4}" placeholder="CVV" autocomplete="cc-csc" required></div>
+    <p class="note">لن يُرسل رقم الكارت ولا CVV على واتساب؛ يُرسل آخر 4 أرقام فقط. الدفع الفعلي بالكارت يتم عبر بوابة دفع آمنة.</p>
+    ${PAY.cardLink ? `<a class="btn" target="_blank" rel="noopener" href="${PAY.cardLink}">ادفع بالفيزا من صفحة الدفع الآمنة</a>` : ""}`
+};
+const luhn = n => { let s = 0, d = false; for (let i = n.length - 1; i >= 0; i--) { let x = +n[i]; if (d) { x *= 2; if (x > 9) x -= 9; } s += x; d = !d; } return n.length >= 13 && s % 10 === 0; };
+sel.onchange = () => {
+  const f = $("#payinfo"), b = boxes[sel.value];
+  f.innerHTML = b ? b() : ""; f.hidden = !b;
+  const cn = form.elements.cardnum, ex = form.elements.exp;
+  if (cn) cn.oninput = () => { cn.value = cn.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim(); };
+  if (ex) ex.oninput = () => { let v = ex.value.replace(/\D/g, "").slice(0, 4); ex.value = v.length > 2 ? v.slice(0, 2) + "/" + v.slice(2) : v; };
+};
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const items = Object.entries(cart);
+  if (!items.length) { $("#msg").textContent = "السلة فاضية"; return; }
+  const f = Object.fromEntries(new FormData(form));
+  let card = "";
+  if (f.payment === "فيزا") {
+    const n = (f.cardnum || "").replace(/\s/g, "");
+    if (!luhn(n)) { $("#msg").textContent = "رقم الكارت غير صحيح"; return; }
+    card = "كارت ينتهي بـ " + n.slice(-4);
+  }
+  const text = ["طلب جديد - ستور فون العقاد",
+    ...items.map(([id, q]) => `• ${products[id].name} × ${q} = ${money(products[id].price * q)} ج.م`),
+    `الإجمالي: ${money(total())} ج.م`,
+    `الاسم: ${f.name}`, `الموبايل: ${f.phone}`, `العنوان: ${f.address}`, `الدفع: ${f.payment}`,
+    f.wallet && `المحفظة: ${f.wallet}`, f.sender && `المحوِّل: ${f.sender}`, f.sendername && `اسم المحوِّل: ${f.sendername}`,
+    f.ref && `رقم العملية: ${f.ref}`, card && `الكارت: ${card}`, f.cardname && `اسم الكارت: ${f.cardname}`
+  ].filter(Boolean).join("\n");
+  const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  const win = window.open(url, "_blank");
+  cart = {}; render(); form.reset(); sel.onchange(); step(false); $("#cart").close();
+  if (!win) location.href = url;
+});
+
+// ===================== تحميل البيانات المحفوظة =====================
+Object.assign(products, load("rc") || {});
+cart = load("cart") || {};
+favs = load("favs") || [];
+render(); renderFavs(); step(false);
+})();
+</script>
+</body>
+</html>
