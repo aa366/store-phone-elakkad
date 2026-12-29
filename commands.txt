@@ -1,6 +1,7 @@
 
 
+read first agents and refine it after editing 
 
-
+add levels for project until it will be complete in levels and make ai does not read node modules or heavy or unnecessary files , add read me in frontend , backend , and edit readme in project bais
 
 
