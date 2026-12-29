@@ -238,9 +238,20 @@ Verified successfully:
 
 - `npx tsc --noEmit`
 - `npm run build`
+- `npm run lint`
 - Python syntax compilation
 - Flask response from `http://127.0.0.1:5000/api/sales`
 - Next.js HTTP 200 response from `http://localhost:3000`
+- Flask missing-JSON order response with HTTP 400
+- Flask debug mode disabled by default in deployment configuration
+
+Resolved implementation fixes:
+
+- Checkout payment selection is controlled TypeScript state instead of relying on native `FormData`.
+- Recharge cart items and their product records persist across reloads.
+- Repeated recharge selections merge into the existing cart quantity.
+- Flask database and JSON paths resolve relative to `backend/` or an approved absolute environment path.
+- Gunicorn deployment guidance and production environment configuration are documented.
 
 ## Project completion levels
 
@@ -254,7 +265,7 @@ Work in order. Do not jump to a later level unless the current level is complete
 | 4 | Browser state and checkout | Complete | Cart, wishlist, quantities, totals, checkout validation, and WhatsApp handoff work with local persistence. |
 | 5 | Flask API integration | Complete | Existing order and sales endpoints are preserved and the Next.js checkout submits typed orders. |
 | 6 | Real content and asset review | Pending | Final prices, specifications, WhatsApp number, payment details, and approved device images are provided. |
-| 7 | Quality and end-to-end verification | Pending | Responsive browser testing, accessibility checks, API failure tests, and final production build pass. |
+| 7 | Quality and end-to-end verification | In progress | Production build, lint, API behavior, and live HTTP checks pass; visual browser and checkout automation remain pending. |
 
 When a level is changed:
 

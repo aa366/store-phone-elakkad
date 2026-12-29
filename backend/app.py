@@ -11,8 +11,17 @@ from flask_cors import CORS
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-DATA_FILE = Path(os.getenv("ORDERS_JSON_FILE", BASE_DIR / "orders.json"))
-DB_FILE = Path(os.getenv("STORE_DB_FILE", BASE_DIR / "store.db"))
+
+def resolve_data_path(environment_name, default_path):
+    configured = os.getenv(environment_name)
+    if not configured:
+        return default_path
+    path = Path(configured).expanduser()
+    return path if path.is_absolute() else (BASE_DIR / path).resolve()
+
+
+DATA_FILE = resolve_data_path("ORDERS_JSON_FILE", BASE_DIR / "orders.json")
+DB_FILE = resolve_data_path("STORE_DB_FILE", BASE_DIR / "store.db")
 
 app = Flask(__name__)
 CORS(
@@ -146,4 +155,5 @@ def sales_report():
 if __name__ == "__main__":
     host = os.getenv("FLASK_HOST", "127.0.0.1")
     port = int(os.getenv("FLASK_PORT", "5000"))
-    app.run(host=host, port=port, debug=True)
+    debug = os.getenv("FLASK_DEBUG", "false").lower() in {"1", "true", "yes"}
+    app.run(host=host, port=port, debug=debug)

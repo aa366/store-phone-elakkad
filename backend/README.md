@@ -37,4 +37,25 @@ python -m compileall app.py
 python app.py
 ```
 
+## Production
+
+Set environment variables before starting the deployed service:
+
+```text
+CORS_ORIGINS=https://your-frontend-domain.example
+FLASK_HOST=0.0.0.0
+FLASK_PORT=5000
+FLASK_DEBUG=false
+STORE_DB_FILE=/absolute/path/to/store.db
+ORDERS_JSON_FILE=/absolute/path/to/orders.json
+```
+
+On Linux hosting, start Flask through Gunicorn:
+
+```bash
+gunicorn --bind 0.0.0.0:$PORT app:app
+```
+
+The configured database and JSON files should be on persistent storage. A disposable container filesystem will lose order changes after restart.
+
 Do not modify `old-files/store.db` or `old-files/app.py` as part of normal migration work.

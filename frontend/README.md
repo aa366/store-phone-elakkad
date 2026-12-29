@@ -36,8 +36,19 @@ Set `NEXT_PUBLIC_API_URL=http://localhost:5000` unless the Flask API uses anothe
 
 ```bash
 npx tsc --noEmit
+npm run typecheck
 npm run build
 npm run lint
 ```
+
+## Production
+
+Set `NEXT_PUBLIC_API_URL` to the public HTTPS URL of the Flask backend before building:
+
+```bash
+NEXT_PUBLIC_API_URL=https://api.example.com npm run build
+```
+
+Configure the backend `CORS_ORIGINS` value with the exact frontend production origin.
 
 Do not read `node_modules/`, `.next/`, `out/`, `build/`, or coverage output while making source changes.

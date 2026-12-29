@@ -1,7 +1,34 @@
+Project setup
+============
 
+Terminal 1 - backend:
+cd backend
+python -m pip install -r requirements.txt
+copy .env.example .env
+python app.py
 
-read first agents and refine it after editing 
+Terminal 2 - frontend:
+cd frontend
+npm install
+copy .env.local.example .env.local
+npm run dev
 
-add levels for project until it will be complete in levels and make ai does not read node modules or heavy or unnecessary files , add read me in frontend , backend , and edit readme in project bais
+Local URLs:
+http://localhost:3000
+http://127.0.0.1:5000
 
+Verification:
+cd frontend
+npm run typecheck
+npm run lint
+npm run build
 
+cd ..\backend
+python -m compileall app.py
+
+Deployment:
+- Set NEXT_PUBLIC_API_URL to the public HTTPS Flask API URL before npm run build.
+- Set CORS_ORIGINS to the exact public frontend origin.
+- Set FLASK_DEBUG=false.
+- Use gunicorn app:app on Linux hosting.
+- Use persistent storage for backend/store.db and backend/orders.json.

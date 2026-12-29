@@ -90,7 +90,7 @@ function ProductCard({
       >
         {product.image ? (
           // Legacy Pexels and Mobizil URLs are visual placeholders.
-          // eslint-disable-next-next-line @next/next/no-img-element
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={product.image}
             alt={product.name}
@@ -140,19 +140,45 @@ export default function Storefront() {
   const [rechargeNetwork, setRechargeNetwork] = useState("فودافون");
   const [rechargeNumber, setRechargeNumber] = useState("");
   const [rechargeAmount, setRechargeAmount] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("");
   const [hydrated, setHydrated] = useState(false);
+  const [rechargeProducts, setRechargeProducts] = useState<Record<string, Product>>({});
+  const productMap = useMemo(
+    () =>
+      new Map([
+        ...allProducts.map((product) => [product.id, product] as const),
+        ...Object.entries(rechargeProducts),
+      ]),
+    [rechargeProducts],
+  );
 
   useEffect(() => {
-    try {
-      const savedCart = JSON.parse(localStorage.getItem("akkad-cart") ?? "[]") as CartItem[];
-      const savedFavorites = JSON.parse(localStorage.getItem("akkad-favs") ?? "[]") as string[];
-      setCart(Array.isArray(savedCart) ? savedCart : []);
-      setFavorites(Array.isArray(savedFavorites) ? savedFavorites : []);
-    } catch {
-      setCart([]);
-      setFavorites([]);
-    }
-    setHydrated(true);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const savedCart = JSON.parse(localStorage.getItem("akkad-cart") ?? "[]") as CartItem[];
+        const savedFavorites = JSON.parse(localStorage.getItem("akkad-favs") ?? "[]") as string[];
+        const savedRecharge = JSON.parse(
+          localStorage.getItem("akkad-rc") ??
+            localStorage.getItem("akkad-recharge") ??
+            "{}",
+        ) as Record<string, Product>;
+        setCart(Array.isArray(savedCart) ? savedCart : []);
+        setFavorites(Array.isArray(savedFavorites) ? savedFavorites : []);
+        setRechargeProducts(
+          savedRecharge && typeof savedRecharge === "object" ? savedRecharge : {},
+        );
+      } catch {
+        setCart([]);
+        setFavorites([]);
+        setRechargeProducts({});
+      }
+      setHydrated(true);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -165,7 +191,10 @@ export default function Storefront() {
     localStorage.setItem("akkad-favs", JSON.stringify(favorites));
   }, [favorites, hydrated]);
 
-  const productMap = useMemo(() => new Map(allProducts.map((product) => [product.id, product])), []);
+  useEffect(() => {
+    if (!hydrated) return;
+    localStorage.setItem("akkad-rc", JSON.stringify(rechargeProducts));
+  }, [rechargeProducts, hydrated]);
 
   const cartProducts = cart
     .map((item) => ({ item, product: productMap.get(item.id) }))
@@ -242,11 +271,21 @@ export default function Storefront() {
       kind: "recharge",
       emoji: "💳",
     };
-    setCart((current) => [
+    setCart((current) => {
+      const existing = current.find((item) => item.id === recharge.id);
+      if (existing) {
+        return current.map((item) =>
+          item.id === recharge.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
+      return [...current, { id: recharge.id, quantity: 1 }];
+    });
+    setRechargeProducts((current) => ({
       ...current,
-      { id: recharge.id, quantity: 1 },
-    ]);
-    productMap.set(recharge.id, recharge);
+      [recharge.id]: recharge,
+    }));
     toast.success("تم إضافة الشحن للسلة");
   }
 
@@ -261,7 +300,7 @@ export default function Storefront() {
     const name = String(form.get("name") ?? "");
     const phone = String(form.get("phone") ?? "");
     const address = String(form.get("address") ?? "");
-    const payment = String(form.get("payment") ?? "");
+    const payment = paymentMethod;
 
     if (!name || !phone || !address || !payment) {
       toast.error("أكمل بيانات الطلب");
@@ -302,6 +341,7 @@ export default function Storefront() {
     );
     setCart([]);
     setCheckout(false);
+    setPaymentMethod("");
     setCartOpen(false);
     toast.success("تم إرسال الطلب إلى واتساب");
   }
@@ -569,7 +609,7 @@ export default function Storefront() {
                 <DialogTitle dir={selected.kind === "mobile" ? "ltr" : "rtl"}>{selected.name}</DialogTitle>
               </DialogHeader>
               {selected.image ? (
-                // eslint-disable-next-next-line @next/next/no-img-element
+                // eslint-disable-next-line @next/next/no-img-element
                 <img src={selected.image} alt={selected.name} className="mx-auto h-52 w-full rounded-2xl object-cover" referrerPolicy="no-referrer" />
               ) : (
                 <div className="grid h-44 place-items-center rounded-2xl bg-slate-50 text-7xl">{selected.emoji}</div>
@@ -692,7 +732,7 @@ export default function Storefront() {
               <label className="grid gap-1 text-sm font-bold">رقم الموبايل<Input name="phone" type="tel" required autoComplete="tel" placeholder="01xxxxxxxxx" /></label>
               <label className="grid gap-1 text-sm font-bold">العنوان<Input name="address" required autoComplete="street-address" /></label>
               <label className="grid gap-1 text-sm font-bold">طريقة الدفع
-                <Select name="payment" required>
+                <Select value={paymentMethod} onValueChange={(value) => value && setPaymentMethod(value)} required>
                   <SelectTrigger><SelectValue placeholder="اختار طريقة الدفع" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="كاش عند الاستلام">كاش عند الاستلام</SelectItem>
